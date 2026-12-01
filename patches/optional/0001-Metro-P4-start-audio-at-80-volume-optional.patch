@@ -1,0 +1,24 @@
+From 90423c35745dc1be2bfc19148d97fc0476c22cad Mon Sep 17 00:00:00 2001
+From: Mikey Sklar <1987700+mikeysklar@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 12:24:17 -0800
+Subject: [PATCH] Metro P4: start audio at 80% volume (optional)
+
+The MAX98357A starts at 20% software volume. Some speakers need more.
+Mac OS volume changes still override this.
+---
+ src/board/waveshare/audio_esp32_waveshare.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/board/waveshare/audio_esp32_waveshare.cpp b/src/board/waveshare/audio_esp32_waveshare.cpp
+index 17328d6..2d2a72b 100644
+--- a/src/board/waveshare/audio_esp32_waveshare.cpp
++++ b/src/board/waveshare/audio_esp32_waveshare.cpp
+@@ -83,7 +83,7 @@
+ #define METRO_I2S_WS    GPIO_NUM_50   /* A1 -> LRC  */
+ #define METRO_I2S_DOUT  GPIO_NUM_51   /* A2 -> DIN  */
+ static i2s_chan_handle_t metro_tx = NULL;
+-static volatile int metro_vol_pct = 20;   /* MAX98357A is loud; Mac OS volume changes override this */
++static volatile int metro_vol_pct = 80;   /* MAX98357A is loud; Mac OS volume changes override this */
+ #endif
+ 
+ /* ----------------------------------------------------------------------- */
